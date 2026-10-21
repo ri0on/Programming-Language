@@ -62,32 +62,15 @@ Parse::block Parse::BLOCK(CFG* cfg){
     AST curr_ast = cfg->getAST();
 
     switch(curr_ast.getType()){
-        case SUM: {
-            std::string op1 = genExpression(curr_ast.children[0]);
-            std::string op2 = genExpression(curr_ast.children[1]);
-            std::string rg1 = mapReg(op1);
-            std::string rg2 = mapReg(op2);
-            std::string rg = regInc();
-            res.push_back(instr_dict.at(add) + " " + rg + "," + rg1 + "," + rg2);
-            break;
-        }
+   
         VAR: {
-            std::string op1 = curr_ast.getValue();
-            std::string op2 = genExpression(curr_ast.children[0], res);
+            std::string rg1 = genExpression(curr_ast, res);
+            std::string rg2 = genExpression(curr_ast.children[0], res);
             TokenType type = curr_ast.getDataType();
-            std::string rg1 = mapReg(op1);
-            std::string rg2 = mapReg(op2);
             res.push_back("move "+rg1+","+rg2);
             break;
         }
-        LESS: {
-            std::string op1 = genExpression(curr_ast.children[0]);
-            std::string op2 = genExpression(curr_ast.children[1]);
-            std::string rg1 = mapReg(op1);
-            std::string rg2 = mapReg(op2);
-            res.push_back("less "+rg1+","+rg2);
-            break;
-        }
+        
     }
     return {res};
 }
@@ -114,20 +97,60 @@ std::string Parse::genExpression(AST expr, block& steps){
             case VAR_REF:{
                 return mapReg(expr.getValue());
             }
-            case SUM:
-            case ASSIGN:
-            case SUB:
-            case MUL:
-            case DIV:
-            case LESS:
-            case MORE:
+            case SUM:{
+                std::string left = genExpression(expr.children[0], steps);
+                std::string right = genExpression(expr.children[1], steps);
+                std::string rg = "rg" + regInc();
+                steps.push_back("add " + rg + ", " + left + ", " + right);
+                return rg;
+            }
+            case ASSIGN:{
+                std::string left = genExpression(expr.children[0], steps);
+                std::string right = genExpression(expr.children[1], steps);
+                steps.push_back("move " + left + ", " + right);
+                return left;
+            }
+            case SUB:{
+                std::string left = genExpression(expr.children[0], steps);
+                std::string right = genExpression(expr.children[1], steps);
+                std::string rg = "rg" + regInc();
+                steps.push_back("sub " + rg + ", " + left + ", " + right);
+                return rg;
+            }
+            case MUL:{
+                std::string left = genExpression(expr.children[0], steps);
+                std::string right = genExpression(expr.children[1], steps);
+                std::string rg = "rg" + regInc();
+                steps.push_back("mul " + rg + ", " + left + ", " + right);
+                return rg;
+            }
+            case DIV:{
+                std::string left = genExpression(expr.children[0], steps);
+                std::string right = genExpression(expr.children[1], steps);
+                std::string rg = "rg" + regInc();
+                steps.push_back("div " + rg + ", " + left + ", " + right);
+                return rg;
+            }
+            case LESS:{
+                std::string left = genExpression(expr.children[0], steps);
+                std::string right = genExpression(expr.children[1], steps);
+                std::string rg = "rg" + regInc();
+                steps.push_back("less " + rg + ", " + left + ", " + right);
+                return rg;
+            }
+            case MORE:{
+                std::string left = genExpression(expr.children[0], steps);
+                std::string right = genExpression(expr.children[1], steps);
+                std::string rg = "rg" + regInc();
+                steps.push_back("more " + rg + ", " + left + ", " + right);
+                return rg;
+            }
             case CMP:{
                 std::string left = genExpression(expr.children[0], steps);
                 std::string right = genExpression(expr.children[1], steps);
-                std::string rg =  
-                steps.push_back()  
-                
-                return mapReg(left.getValue() + ", " + right.getValue());
+                std::string rg = "rg" + regInc();
+                steps.push_back("cmp " + rg + ", " + left + ", " + right);
+                return rg;
             }
             default:{
                 throw std::runtime_error("incorrect expression in PARSE.");
