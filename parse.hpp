@@ -1,16 +1,12 @@
 #pragma once
 #include "CFG.hpp"
+#include <fstream>
 #include <map>
+#include <unordered_map>
 
 class Parse{
 
     private:
-    enum instr_type{
-        add,
-        jump//...
-    };
-
-    static const std::map<instr_type, std::string> instr_dict;
 
     // struct instr{
     //     enum instr_type type;
@@ -18,22 +14,22 @@ class Parse{
     // };
     typedef std::vector<std::string> block;
     std::string genExpression(AST expr, block& steps);
-    static int counter;
     static std::map<std::string, std::string> regs;
     static std::string regInc();
     static std::string mapReg(std::string op);
 
-    std::vector<block> blocks;
+    static std::unordered_map<CFG*, std::string> cfg_mark;
 
-    std::vector<std::string> assemble;//файл
 
-    block IF(CFG* cfg);
+    CFG* IF_statement(CFG* cfg, block& steps);
+    CFG* WHILE_statement(CFG* cfg, block& steps);
+    CFG* FUNC_statement(CFG* cfg, block& steps);
 
-    block WHILE(CFG* cfg);
-
-    block BLOCK(CFG* cfg);
+    CFG* Fill_block(CFG* cfg, block& steps);
 
     public:
-    Parse(std::vector<CFG*> c);
+    Parse();
+    Parse(std::vector<CFG*>& funcs, std::ofstream& output);
+    void to_assemble(CFG* c, std::ofstream& output);
     
 };

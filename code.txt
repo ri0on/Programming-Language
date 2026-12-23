@@ -1,29 +1,20 @@
+INT main():{
+    INT a = 0;
+    INT b = 0;
 
-VOID main():{
-    INT a = 1;
-    INT b = 2;
-    INT c = 0;
-    If(a == b):{
-        c = a+b;
-    } Else:{
-        c = a-b;
-    }
-    While(a < b):{
-        a = b*3-2+a/c;
-    }
+    While(a < 5):{
+        b = 0;
 
+        While(b < 4):{
+            If(b > 2):{
+                sb: a + b;
+            } Else:{
+                b = b + 1;
+            }
+        }
 
-    INT t = 10;
-    While (c < t):{
-        If(c-t == a):{
-            sb: c-t+a;
-        } Else:{}
-        c = c + 1;
+        a = a + 1;
     }
 
-
-    sb: c;
+    sb: 100;
 }
-
-
-

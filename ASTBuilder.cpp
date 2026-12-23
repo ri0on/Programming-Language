@@ -32,10 +32,9 @@ AST ASTBuilder::buildFunction(){
     func.setValue(consume(TokenType::IDENTIFIER).value);
     consume(TokenType::LPAREN);
 
-    std::vector<AST> params; 
     while(!check(TokenType::RPAREN)){
         AST curr;
-        curr.setType(VAR);
+        curr.setType(PARAM);
         if(tokens[pos].type == TokenType::INT){
             curr.setDataType(TokenType::INT);
             consume(TokenType::INT);

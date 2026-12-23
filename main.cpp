@@ -4,6 +4,7 @@
 #include "AST.hpp"
 #include "CFG.hpp"
 #include "ASTBuilder.hpp"
+#include "Parse.hpp"
 using namespace std;
 
 // string tokenTypeToString(TokenType type) {
@@ -64,7 +65,13 @@ int main(){
     program.printAST();
 
     vector<CFG*> cfg_code = CFG::parse(program);
-    cfg_code[0]->printCFG();
+
+
+    std::ofstream asm_file("outcode.asm");
+    if(!asm_file.is_open()){
+        throw std::runtime_error("Didn't manage to open the output file");
+    }
+    Parse filler(cfg_code, asm_file);
 }
 
 

@@ -35,6 +35,7 @@ enum oper_type {NULL_OP,
 
     // func
     FUNC,
+    PARAM,
 
     // massive
     MASS,
@@ -43,8 +44,9 @@ enum oper_type {NULL_OP,
     //return
     RETURN,
     
-    PROGRAM
+    PROGRAM,
 
+    MERGE
     // FOR
     // BREAK
     // SWITCH

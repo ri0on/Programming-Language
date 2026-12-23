@@ -31,6 +31,7 @@ class CFG{
         void setType(oper_type type);
         void setAST(AST g);
         AST getAST();
+        oper_type getType();
 
         // oper_type getType();
         // std::string getIdent1();//Ident

@@ -41,6 +41,7 @@ std::pair<CFG*, CFG*> CFG::analyze_node(AST g){
             elem->setBody(AST::getEnumName(IF));
             CFG* merge = new CFG();
             merge->setBody("MERGE");
+            merge->setType(MERGE);
             bool has_continue = false;
             std::pair<CFG*, CFG*> tp = analyze_node(g.children[1]);
             std::pair<CFG*, CFG*> ep = analyze_node(g.children[2]);
@@ -68,6 +69,7 @@ std::pair<CFG*, CFG*> CFG::analyze_node(AST g){
             elem->setBody(AST::getEnumName(WHILE));
             CFG* exit = new CFG();
             exit->setBody("MERGE");
+            exit->setType(MERGE);
             std::pair<CFG*, CFG*> body = analyze_node(g.children[1]);
             elem->link = body.first;
             elem->sec_link = exit;
@@ -95,7 +97,9 @@ std::pair<CFG*, CFG*> CFG::analyze_node(AST g){
             end = elem;
         } 
     }
-    elem->setAST(g);    
+    if (g.getType() != BODY || g.children.empty()) {
+        elem->setAST(g);
+    }    
     return {elem, end};
 }
 
@@ -107,6 +111,8 @@ CFG* CFG::parse_DFS(AST G){
     std::stack<AST> graphs;
     //std::queue<graph>
     CFG* start = new CFG(G.getValue());
+    start->setType(FUNC);
+    start->setAST(G);
 
     CFG *cfg_last = start;
 
@@ -174,6 +180,10 @@ void CFG::printCFG(){
 
 void CFG::setType(oper_type type){
     this->type = type;
+}
+
+oper_type CFG::getType(){
+    return this->type;
 }
 
 AST CFG::getAST(){
